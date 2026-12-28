@@ -3,17 +3,29 @@
 [![Project checks](https://github.com/chriscollins500/civitai-assistant/actions/workflows/checks.yml/badge.svg)](https://github.com/chriscollins500/civitai-assistant/actions/workflows/checks.yml)
 [![CodeQL](https://github.com/chriscollins500/civitai-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/chriscollins500/civitai-assistant/actions/workflows/codeql.yml)
 
-Ever found a model in your downloads folder and wondered which version you grabbed? Civitai Assistant helps ChatGPT and Codex answer that question, look up how an image was made, and put together a Civitai article with pictures, video and a ZIP.
+I like AI and I like automation.
+
+Civitai has an MCP, an API and a CLI. Between the three of them you can get AI to do a whole lot of things on Civitai automagically.
+
+I call it time saving. 😂
+
+I’ve been using versions of this in various custom GPTs for a while. When I had to remake a few of them, I updated the skills I already had, added some new ones and put them all together in a plugin for ChatGPT and Codex. I figured I’d share it.
 
 **[Download Civitai Assistant 1.1.0](https://github.com/chriscollins500/civitai-assistant/releases/download/v1.1.0/civitai-assistant-1.1.0.zip)** · [Setup guide](https://chriscollins500.github.io/civitai-assistant/#setup) · [Report a problem](https://github.com/chriscollins500/civitai-assistant/issues/new/choose)
 
 ![A little robot organizing a gallery of green dragon illustrations](site/assets/02-dragon-gallery.png)
 
-## Start with a question
+## TL;DR / BLUF
+
+Want to know how someone made an image, whether you’ve already downloaded that model or how much Buzz a generation will cost? Just ask. You can even have it put together a Civitai article with screenshots, a video and a ZIP and leave it as a draft for you to review.
+
+What you can do depends on what you’ve connected. Here’s the first thing I’d ask.
 
 > What can you do with Civitai in this chat? Check what’s connected without making any changes.
 
-A plugin gives the assistant instructions and optional tools in the conversation you already have open. This community plugin includes a skill and local scripts. It doesn’t sign you into Civitai, grant file access or include a hosted server. Your host and connected tools determine what’s available.
+The part I like is that I can bring the plugin into the conversation I’m already having. I don’t have to open a separate custom GPT and explain what I’ve been working on all over again.
+
+Using another AI agent? Point it at the [skill folder](plugins/civitai-assistant/skills/civitai-site-api/) and ask if it can adapt the instructions and tools to its own plugin format.
 
 | Try asking | What it uses |
 | --- | --- |
