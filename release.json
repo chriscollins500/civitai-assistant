@@ -1,0 +1,23 @@
+{
+  "version": "1.1.0",
+  "sha256": "8d5042d030997ebb34b71ad86ff061d24cd44d47adb35b86eab047b9945a1fcd",
+  "files": {
+    "civitai-assistant/.codex-plugin/plugin.json": "1c6fe942de474b76f638d5d567ed20274bf06dcad3b3df18471362a0dc52aea3",
+    "civitai-assistant/README.md": "719a1fc884e490b98aafe3fc145ea17a395772c7b805bf673a9ad19e24097de3",
+    "civitai-assistant/plugin.json": "82fe9bc646f93d2cfb7c3c49a64ec60e3964da12a0a938b148c7b6a49f634080",
+    "civitai-assistant/skills/civitai-site-api/SKILL.md": "cd9ffc83f4585093ceed02bae78547cf812eddd18d80cf8b0b7c2922681a73d2",
+    "civitai-assistant/skills/civitai-site-api/agents/openai.yaml": "111473ed27dd1b0a3569769b35921cf45b04978cb753a5f3547c5f62cf2c0d6c",
+    "civitai-assistant/skills/civitai-site-api/references/articles.md": "46b31f5d87d265ea6d8724ca299ffd05bb1d7c6959db6eb474eba65b5dda5c31",
+    "civitai-assistant/skills/civitai-site-api/references/authentication-and-oauth.md": "915842d002aca83022cf6e00217d5f11045213bb38b7a6f5f4cfce894aa90fe7",
+    "civitai-assistant/skills/civitai-site-api/references/cli-and-mcp.md": "56fc12909a7bc7322472e4396cae02e8434b21f82678dc7b32bd2caea45174b4",
+    "civitai-assistant/skills/civitai-site-api/references/requests.md": "ad2de06db90a27fef9faccb64187c38fde28bb23b8c923e0aa5dba67a70b24a1",
+    "civitai-assistant/skills/civitai-site-api/references/site-api-contract.md": "e2c4ac7fe92b50f68f79197bde064f655dc5cd170c55c31100eff6a6d55d7827",
+    "civitai-assistant/skills/civitai-site-api/references/source-baseline.md": "4b95773c24473a30d4b5f94944c2070618f0477cd7341cf77b8649e1fcb1f569",
+    "civitai-assistant/skills/civitai-site-api/scripts/Invoke-CivitaiSiteApi.ps1": "b6d3ee579e54f0d77d934591febd135674b3213cb841feb01cc21330e875634c",
+    "civitai-assistant/skills/civitai-site-api/scripts/Update-CivitaiSiteDocs.ps1": "c642b5ee83dd7a10a952d57c14b45337e389aa46188d66d2804097bb5818622e",
+    "civitai-assistant/skills/civitai-site-api/scripts/article-client.mjs": "82c31a708644d514f197c54128d09c63a56a2370d92dd5e3b6d68ccadfb911e0",
+    "civitai-assistant/skills/civitai-site-api/scripts/article.mjs": "e26740c9c5b2508f10595b39441e6f51d30cd1a63ded840dc4f633c37c0ea862",
+    "civitai-assistant/skills/civitai-site-api/scripts/civitai-site-api.mjs": "b8a50b2a47dd5a60c47f51f47ceafb910be74006a4dcc7c1a83d883b8ff3af21",
+    "civitai-assistant/skills/civitai-site-api/scripts/update-civitai-site-docs.mjs": "b2753e833ecf51bc149270b1bd92f30598a86fba43fef3299d4568d83e16ed30"
+  }
+}
