@@ -1,0 +1,9 @@
+/dist/
+/dist-*/
+/node_modules/
+/coverage/
+*.jsonl
+*.zip
+.env*
+/private/
+*.mp4

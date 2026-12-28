@@ -1,0 +1,18 @@
+{
+  "name": "civitai-assistant",
+  "version": "1.1.0",
+  "description": "Use Civitai through its API, MCP and CLI, and create multimedia article drafts with the optional local companion.",
+  "author": {
+    "name": "Chris"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Civitai Assistant",
+    "shortDescription": "Civitai files and articles",
+    "longDescription": "Find the model behind a file, check a download before transferring it, and manage account actions with explicit approval. Uses the Civitai connections you configure.",
+    "developerName": "Chris",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "How can I identify a model file without uploading it?"
+  }
+}

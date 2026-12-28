@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} · Community plugin for ChatGPT and Codex</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{siteUrl}}assets/01-civitai-assistant.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="./"><img src="assets/mark.svg" width="36" height="36" alt="">{{title}}</a>
+<nav aria-label="Main"><a href="#examples">Examples</a><a href="#setup">Setup</a><a href="{{repoUrl}}">GitHub ↗</a></nav></div></header>
+<main id="main">
+<section class="wrap hero">
+<div><p class="label">Community plugin <span> / </span> v1.1.0</p>
+<h1>Which model<br>did I <em>use?</em></h1>
+<p class="lead">Ask right in ChatGPT or Codex. Identify a file, look up a creator’s settings or turn your images into a Civitai article draft.</p>
+<div class="actions"><a class="primary" href="{{repoUrl}}/releases/download/v1.1.0/civitai-assistant-1.1.0.zip">Download ZIP <span aria-hidden="true">↓</span></a><a class="secondary" href="#setup">Setup guide</a></div>
+<p class="note">38 KB · <a href="{{repoUrl}}/releases/tag/v1.1.0">Release notes &amp; checksum</a></p></div>
+<figure><img src="assets/01-civitai-assistant.png" alt="Civitai Assistant at work" width="1672" height="941" fetchpriority="high"></figure>
+</section>
+<section class="examples" id="examples"><div class="wrap">
+<p class="label">Try it in your chat</p><h2>Start with a question.</h2>
+<div class="grid">
+<article><small>01 / Identify</small><h3>“Do I already have this version?”</h3><p>With local file access, the assistant can check a file’s fingerprint against Civitai while the file stays on your computer.</p></article>
+<article><small>02 / Explore</small><h3>“How did they get that lighting?”</h3><p>Share an image link and ask for the prompt, model and settings the creator made available.</p></article>
+<article><small>03 / Prepare</small><h3>“What will this download cost me?”</h3><p>Ask for the filename, disk space, access requirements and any listed cost before you decide.</p></article>
+</div></div></section>
+<section class="wrap story"><img src="assets/02-dragon-gallery.png" loading="lazy" width="1672" height="941" alt="A robot laying out three green dragon illustrations">
+<div><p class="label">Article companion</p><h2>From gallery to draft.</h2><p>Plan a tutorial with screenshots, a silent MP4 and an optional ZIP. Review it locally first. When you approve the uploads, the companion creates a new unpublished article and checks what Civitai saved.</p>
+<p>Requires local Node.js and ffprobe. Remote drafts also need a Civitai token. <a href="{{repoUrl}}/blob/main/plugins/civitai-assistant/skills/civitai-site-api/references/articles.md">Read the article guide →</a></p></div></section>
+<section class="wrap setup" id="setup"><p class="label">Setup</p><h2>Choose where you work.</h2>
+<div class="pair"><article><h3>ChatGPT</h3><p>Download the release ZIP and leave it zipped. If your workspace offers <strong>Plugins → Add ZIP file</strong>, select the file, review it and install. In a chat, type <strong>@</strong> and choose Civitai Assistant.</p><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">Check plugin availability ↗</a></article>
+<article><h3>Codex</h3><p>Use the local marketplace included in the repository. Keep the checkout in place and start a fresh session after installation.</p><a href="{{repoUrl}}#add-the-plugin">Get the install commands →</a></article></div>
+<p class="start">First question to ask <strong>“What can you do with Civitai here without changing anything?”</strong></p>
+<p>Access depends on the tools you connect. Keep API keys out of chat. Check the destination, files and Buzz costs before you approve an action.</p>
+</section>
+</main>
+<footer><div class="wrap bar"><span>Independent community project by Chris Collins</span><a href="{{repoUrl}}/issues/new/choose">Report a problem ↗</a></div></footer>
+</body></html>

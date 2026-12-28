@@ -1,0 +1,7 @@
+interface:
+  display_name: "Civitai API, MCP and CLI"
+  short_description: "Route Civitai tasks and multimedia article drafts"
+  default_prompt: "Use $civitai-site-api to choose the right interface for each step, verify results and flag any actions needing approval."
+
+policy:
+  allow_implicit_invocation: true
