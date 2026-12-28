@@ -1,0 +1,107 @@
+name: Release plugin
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version on main, without v
+        required: true
+        type: string
+      publish:
+        description: Publish a new immutable release after verification
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: portable-release
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chriscollins500/civitai-assistant'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm test
+      - name: Verify version, archive and source checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$VERSION" = "$(jq -r .version release.json)"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          for workflow in checks codeql pages; do
+            run=$(gh api "repos/$GH_REPO/actions/workflows/$workflow.yml/runs?event=push&branch=main&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].id')
+            gh api "repos/$GH_REPO/actions/runs/$run" | jq -e --arg sha "$GITHUB_SHA" '.head_sha==$sha and .conclusion=="success"'
+            gh api "repos/$GH_REPO/actions/runs/$run/jobs?per_page=100" | jq -e --arg w "$workflow" '
+              [.jobs[] | select(.conclusion=="success").name] as $ok |
+              {"checks":["Verify (ubuntu-24.04)","Verify (windows-latest)"],"codeql":["CodeQL (actions)","CodeQL (javascript-typescript)"],"pages":["Verify published site bytes"]}[$w] - $ok == []'
+          done
+          file="civitai-assistant-$VERSION.zip"
+          if [[ "$VERSION" == 1.1.0 ]]; then
+            gh release download "v$VERSION" --pattern "$file"
+          else
+            python3 -I -B scripts/package.py --write
+          fi
+          echo "$(jq -r .sha256 release.json)  $file" | sha256sum -c -
+          unzip -t "$file"
+          echo "Verified $file at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: verify
+    if: inputs.publish && inputs.version != '1.1.0' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Rebuild the approved archive
+        run: python3 -I -B scripts/package.py --write
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: civitai-assistant-*.zip
+          push-to-registry: false
+          create-storage-record: false
+      - name: Verify provenance, stage the ZIP and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file="civitai-assistant-$VERSION.zip"
+          tag="v$VERSION"
+          hash=$(jq -r .sha256 release.json)
+          echo "$hash  $file" | sha256sum -c -
+          gh attestation verify "$file" --repo "$GH_REPO" --signer-workflow "$GH_REPO/.github/workflows/release.yml" --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          test "$tag" != "$latest"
+          test "$(printf '%s\n' "$tag" "$latest" | sort -V | tail -1)" = "$tag"
+          test -z "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')"
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$tag" "$file" --draft --target "$GITHUB_SHA" --title "Civitai Assistant $VERSION" --notes "Download **$file** for plugin import. [Changelog](https://github.com/$GH_REPO/blob/$GITHUB_SHA/CHANGELOG.md) · SHA-256 **$hash**"
+          gh release view "$tag" --json assets,isDraft,targetCommitish | jq -e --arg sha "$GITHUB_SHA" --arg name "$file" --arg digest "sha256:$hash" '.isDraft and .targetCommitish==$sha and (.assets|length)==1 and .assets[0].name==$name and .assets[0].digest==$digest'
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release edit "$tag" --draft=false --latest
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e '.immutable and (.draft|not)'
+          curl -fsSL "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$RUNNER_TEMP/$file"
+          cmp "$file" "$RUNNER_TEMP/$file"
+          gh release verify-asset "$tag" "$RUNNER_TEMP/$file"

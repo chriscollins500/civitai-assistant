@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<rect width="1280" height="640" fill="#0b101e"/>
+<g fill="none" stroke="#223b50" stroke-width="2">
+<circle cx="990" cy="320" r="202"/>
+<circle cx="990" cy="320" r="246"/>
+<circle cx="990" cy="320" r="290"/>
+<circle cx="990" cy="320" r="334"/>
+</g>
+<circle cx="990" cy="74" r="9" fill="#ffbb76"/>
+<circle cx="700" cy="320" r="7" fill="#67e1db"/>
+<circle cx="1130" cy="522" r="11" fill="#67e1db"/>
+<g transform="translate(850 180) scale(7)"><rect width="40" height="40" rx="12" fill="#67e1db"/><path fill="#10192a" d="M7 17a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-9l-6 5v-5a6 6 0 0 1-5-6z"/><path stroke="#67e1db" stroke-width="3.8" stroke-linecap="round" d="M15 18v4m10-4v4"/></g>
+<g font-family="Segoe UI" font-weight="700">
+<text x="84" y="132" fill="#ffbb76" font-size="28">CHATGPT   +   CODEX</text>
+<text x="76" y="282" fill="#f6f7fc" font-size="128">Civitai</text>
+<text x="76" y="412" fill="#67e1db" font-size="128">Assistant</text>
+<text x="84" y="523" fill="#bbc4d6" font-size="34">Find models. Check files. Draft articles.</text>
+</g>
+</svg>
