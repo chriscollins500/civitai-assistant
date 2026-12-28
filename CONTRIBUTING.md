@@ -26,4 +26,4 @@ For private reports see [SECURITY.md](SECURITY.md).
 
 ## Repository settings
 
-The social preview source is [.github/social-preview.svg](.github/social-preview.svg). Render at 1280 × 640 pixels for GitHub. Once the maintainer has an active GitHub Sponsors listing, rename `.github/FUNDING.yml.example` to `.github/FUNDING.yml` and enable the sponsorship button in repository settings.
+The social preview source is [.github/social-preview.svg](.github/social-preview.svg). Render at 1280 × 640 pixels for GitHub. The [funding file](.github/FUNDING.yml) points to @chriscollins500. Keep Sponsorships enabled in repository settings. The GitHub Sponsors link requires an active listing.
