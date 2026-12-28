@@ -13,6 +13,8 @@ I’ve been using versions of this in various custom GPTs for a while. When I ha
 
 **[Download Civitai Assistant 1.1.0](https://github.com/chriscollins500/civitai-assistant/releases/download/v1.1.0/civitai-assistant-1.1.0.zip)** · [Setup guide](https://chriscollins500.github.io/civitai-assistant/#setup) · [Report a problem](https://github.com/chriscollins500/civitai-assistant/issues/new/choose)
 
+[Discussions](https://github.com/chriscollins500/civitai-assistant/discussions) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+
 ![A little robot organizing a gallery of green dragon illustrations](site/assets/02-dragon-gallery.png)
 
 ## TL;DR / BLUF
@@ -60,6 +62,6 @@ Review files, visibility and Buzz costs before authorizing changes. Keep host pe
 
 ## Development
 
-Use Node.js 24 or newer. Run `npm test` for offline checks, `npm run site:build` to build the website and `npm run site:preview` to preview it locally. The [plugin source](plugins/civitai-assistant/) and [local marketplace](.agents/plugins/marketplace.json) are separate from the Pages site.
+Use Node.js 24 or newer and Python 3.10 or newer. See the [release instructions](CONTRIBUTING.md#publish-a-new-stable-version). Run `npm test` for offline checks, `npm run site:build` to build the website and `npm run site:preview` to preview it locally. The [plugin source](plugins/civitai-assistant/) and [local marketplace](.agents/plugins/marketplace.json) are separate from the Pages site.
 
 Independent community project by Chris Collins. No affiliation with or endorsement by Civitai or OpenAI.
